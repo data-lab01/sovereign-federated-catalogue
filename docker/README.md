@@ -266,6 +266,8 @@ This project's images are published on Docker Hub for `linux/amd64` and `linux/a
 | [`wamarobert/federated-catalogue-fuseki`](https://hub.docker.com/r/wamarobert/federated-catalogue-fuseki) | Apache Jena Fuseki with RDF 1.2 support |
 
 Source: https://github.com/data-lab01/sovereign-federated-catalogue.
+The Docker Hub overview pages are kept in [`docker/hub/`](hub/); after editing one, copy it to the
+image's *Overview* on Docker Hub.
 
 Tags: `latest`, and the short git commit the image was built from (for example `1607149`).
 Pin the commit tag for anything other than a quick trial.
