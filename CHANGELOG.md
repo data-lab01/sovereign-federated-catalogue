@@ -1,6 +1,6 @@
 # Changelog
 
-Changes in this fork relative to
+Changes in Sovereign Federated Catalogue relative to
 [eclipse-xfsc/federated-catalogue](https://github.com/eclipse-xfsc/federated-catalogue) `main`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 

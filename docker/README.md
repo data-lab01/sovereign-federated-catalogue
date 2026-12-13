@@ -257,13 +257,15 @@ build locally instead, or use the published images below.
 
 ### Published images (Docker Hub)
 
-This fork's images are published on Docker Hub for `linux/amd64` and `linux/arm64`:
+This project's images are published on Docker Hub for `linux/amd64` and `linux/arm64`:
 
 | Image | Contents |
 |---|---|
 | [`wamarobert/federated-catalogue-server`](https://hub.docker.com/r/wamarobert/federated-catalogue-server) | Federated Catalogue API server |
 | [`wamarobert/federated-catalogue-portal`](https://hub.docker.com/r/wamarobert/federated-catalogue-portal) | Federated Catalogue portal, with the `umu` branding profile |
 | [`wamarobert/federated-catalogue-fuseki`](https://hub.docker.com/r/wamarobert/federated-catalogue-fuseki) | Apache Jena Fuseki with RDF 1.2 support |
+
+Source: https://github.com/data-lab01/sovereign-federated-catalogue.
 
 Tags: `latest`, and the short git commit the image was built from (for example `1607149`).
 Pin the commit tag for anything other than a quick trial.

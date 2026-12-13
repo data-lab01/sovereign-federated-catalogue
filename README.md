@@ -1,18 +1,19 @@
-# Federated Catalogue
+# Sovereign Federated Catalogue
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 ![Java 21](https://img.shields.io/badge/Java-21-orange.svg)
 ![Spring Boot 3](https://img.shields.io/badge/Spring_Boot-3-6DB33F.svg)
 ![Keycloak 26](https://img.shields.io/badge/Keycloak-26-4D4D4D.svg)
 
-The Federated Catalogue is an [Eclipse XFSC](https://projects.eclipse.org/projects/technology.xfsc)
-service that publishes and searches **verifiable descriptions** of participants, their service
+**Sovereign Federated Catalogue** is a data-space catalogue for universities and organisations
+that keep control of their own data, in line with European data-space principles (Gaia-X, IDSA,
+EU Data Strategy). It publishes and searches **verifiable descriptions** of participants, their service
 offerings and resources. Records are W3C Verifiable Credentials (VC 1.1 / VC 2.0, Gaia-X Loire,
 JWT-VC); the catalogue checks them, stores them, and indexes every claim in a graph that can be
 queried with SPARQL.
 
-This repository is a fork of
-[eclipse-xfsc/federated-catalogue](https://github.com/eclipse-xfsc/federated-catalogue). It adds
+It is based on the [Eclipse XFSC](https://projects.eclipse.org/projects/technology.xfsc)
+[Federated Catalogue](https://github.com/eclipse-xfsc/federated-catalogue) (Apache 2.0) and adds
 security and indexing fixes, deploy-time portal branding, and a complete reference model for
 **Uganda Martyrs University (UMU)**: sample data, a role-based test suite and a production
 deployment model. The UMU reference implementation was built by **Robert Bakyayita**.
@@ -22,7 +23,7 @@ deployment model. The UMU reference implementation was built by **Robert Bakyayi
 ## Contents
 
 - [Quick start](#quick-start)
-- [What this fork adds](#what-this-fork-adds)
+- [What this project adds](#what-this-project-adds)
 - [Architecture](#architecture)
 - [Repository layout](#repository-layout)
 - [Documentation](#documentation)
@@ -58,7 +59,7 @@ These are **local development credentials**. Every UMU account is listed in
 
 ---
 
-## What this fork adds
+## What this project adds
 
 | Area | Change |
 |---|---|
@@ -127,7 +128,7 @@ The system context and building-block view are in the upstream
 | API reference | [`docs/api-docs.md`](docs/api-docs.md), [`openapi/fc_openapi.yaml`](openapi/fc_openapi.yaml) |
 | API walkthroughs | [`examples/README.md`](examples/README.md) |
 | CI/CD workflows | [`docs/ci-cd.md`](docs/ci-cd.md) |
-| Changes in this fork | [`CHANGELOG.md`](CHANGELOG.md) |
+| Changes from upstream | [`CHANGELOG.md`](CHANGELOG.md) |
 
 ---
 
