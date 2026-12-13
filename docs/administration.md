@@ -1,5 +1,8 @@
 # Federated Catalogue: administration guide
 
+For a first installation, follow the numbered [setup guide](setup-guide.md); this guide is the
+reference behind it.
+
 How the Federated Catalogue is administered, from the system administrator down to the people
 who publish and read records. The examples use the Uganda Martyrs University (UMU) reference model
 running locally (see [`docker/README.md`](../docker/README.md)). To run the same model for another
@@ -51,7 +54,7 @@ e.g. `did:web:umu.ac.ug`). Participant and user administrators act only inside t
 |---|---|---|
 | System administrator | `admin` at http://localhost:8090/admin | `KEYCLOAK_ADMIN_PASSWORD` in `docker/dev.env` (`admin` locally) |
 | Catalogue administrator | `fc-ca-test` | `CHANGE_ME_dev_only1` (development realm) |
-| Catalogue administrator, full admin pages | `robert` | Personal; not recorded in the repository |
+| Catalogue administrator, full admin pages | Your own named account, created in [setup guide Step A6](setup-guide.md#step-a6-create-your-own-administrator) | Chosen at first sign-in |
 | Participant administrator | `ict.director@umu.ac.ug.invalid` | UMU sample password, see [`examples/umu/README.md`](../examples/umu/README.md) |
 | User administrator | `identity.officer@umu.ac.ug.invalid` | same |
 | Publishers | `registrar@…`, `librarian@…`, `research.director@…` | same |

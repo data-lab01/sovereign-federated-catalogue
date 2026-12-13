@@ -36,10 +36,12 @@ deployment model. The UMU reference implementation was built by **Robert Bakyayi
 
 ## Quick start
 
+> **Installing for an organisation?** Follow the step-by-step [setup guide](docs/setup-guide.md).
+
 Requirements: Docker (8 GB memory), JDK 21, Maven 3.9+, Git LFS, `curl`, `jq`.
 
 ```bash
-git clone <repository-url> federated-catalogue && cd federated-catalogue
+git clone https://github.com/data-lab01/sovereign-federated-catalogue.git && cd sovereign-federated-catalogue
 echo "127.0.0.1 key-server" | sudo tee -a /etc/hosts     # browser must resolve Keycloak
 examples/umu/start-local.sh                                # build, start, load UMU data
 ```
@@ -50,7 +52,7 @@ On the first run the script also reads the client secret Keycloak generates and 
 | What | Address | Sign in |
 |---|---|---|
 | Portal | http://localhost:8000 | `registrar@umu.ac.ug.invalid` / `Umu-Local-2026!` |
-| Portal, with administration | http://localhost:8000 | `fc-ca-test` / `CHANGE_ME_dev_only1` |
+| Portal, catalogue administrator | http://localhost:8000 | `fc-ca-test` / `CHANGE_ME_dev_only1` (Administration pages need your own account, [setup guide Step A6](docs/setup-guide.md#step-a6-create-your-own-administrator)) |
 | Catalogue API and docs | http://localhost:8087/api/docs | Bearer token |
 | Keycloak admin console | http://localhost:8090/admin | `admin` / `admin` |
 
@@ -123,6 +125,7 @@ The system context and building-block view are in the upstream
 | Production deployment model (UMU) | [`examples/umu/deployment/DEPLOYMENT.md`](examples/umu/deployment/DEPLOYMENT.md) |
 | Helm chart | [`deployment/helm/fc-service/README.md`](deployment/helm/fc-service/README.md) |
 | Operator guide: trust frameworks, credential formats, realm | [`docs/operator-guide.md`](docs/operator-guide.md) |
+| **Setup guide for system administrators: step by step, in order (start here)** | [`docs/setup-guide.md`](docs/setup-guide.md) |
 | **Administration: roles, sign-in accounts, setup flow from system administrator to users** | [`docs/administration.md`](docs/administration.md) |
 | **Adapting the UMU model to another university or company** | [`docs/adapting-to-another-organisation.md`](docs/adapting-to-another-organisation.md) |
 | API reference | [`docs/api-docs.md`](docs/api-docs.md), [`openapi/fc_openapi.yaml`](openapi/fc_openapi.yaml) |

@@ -152,7 +152,9 @@ Every change goes to staging first, passes `../tests/run.sh`, then goes to produ
 
 ## 5. Build the images
 
-The published images do not yet contain the fixes made on this branch (role-escalation guard,
+Ready-built images with these fixes are on Docker Hub (`wamarobert/federated-catalogue-server`,
+`-portal`, `-fuseki`, pinned by commit tag); for production, UMU should still build or copy them into
+its own registry and scan them. The upstream Eclipse images do not yet contain the fixes made on this branch (role-escalation guard,
 blank-node and named-graph indexing, malformed-JSON rejection) or the UMU portal branding, so UMU
 builds its own from a tagged commit:
 
