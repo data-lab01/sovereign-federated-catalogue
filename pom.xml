@@ -93,7 +93,7 @@
              must not be redistributed inside this Apache-2.0 project's artifacts. -->
         <neo4j.neosemantics.version>5.18.0</neo4j.neosemantics.version>
         <neo4j.apoc.version>5.18.0</neo4j.apoc.version>
-        <neo4j.test-harness.version>5.19.0</neo4j.test-harness.version>
+        <neo4j.test-harness.version>5.26.35</neo4j.test-harness.version>
         <neo4j.test-spring.version>4.3.6.0</neo4j.test-spring.version>
         <vc.version>1.29.0</vc.version>
         <key-format.version>1.32.0</key-format.version>
