@@ -1,9 +1,20 @@
 # Sovereign Federated Catalogue
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-![Java 21](https://img.shields.io/badge/Java-21-orange.svg)
-![Spring Boot 3](https://img.shields.io/badge/Spring_Boot-3-6DB33F.svg)
-![Keycloak 26](https://img.shields.io/badge/Keycloak-26-4D4D4D.svg)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/data-lab01/sovereign-federated-catalogue?logo=github)](https://github.com/data-lab01/sovereign-federated-catalogue/commits/main)
+![Platforms](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ED?logo=docker)
+![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot 3](https://img.shields.io/badge/Spring%20Boot-3-6DB33F?logo=springboot&logoColor=white)
+![Keycloak 26](https://img.shields.io/badge/Keycloak-26-4D4D4D?logo=keycloak)
+![W3C VC 2.0](https://img.shields.io/badge/W3C-Verifiable%20Credentials%202.0-005A9C)
+![RDF 1.2](https://img.shields.io/badge/RDF-1.2%20%7C%20SPARQL%201.2-0B6E99)
+![Apache Jena](https://img.shields.io/badge/Apache%20Jena%20Fuseki-6.2.0-D22128?logo=apache)
+
+| Docker image | Pulls | Size | Tag |
+|---|---|---|---|
+| [`wamarobert/federated-catalogue-server`](https://hub.docker.com/r/wamarobert/federated-catalogue-server) | [![pulls](https://img.shields.io/docker/pulls/wamarobert/federated-catalogue-server?logo=docker&label=pulls)](https://hub.docker.com/r/wamarobert/federated-catalogue-server) | [![size](https://img.shields.io/docker/image-size/wamarobert/federated-catalogue-server/latest?logo=docker&label=size)](https://hub.docker.com/r/wamarobert/federated-catalogue-server/tags) | [![tag](https://img.shields.io/docker/v/wamarobert/federated-catalogue-server?sort=date&label=tag)](https://hub.docker.com/r/wamarobert/federated-catalogue-server/tags) |
+| [`wamarobert/federated-catalogue-portal`](https://hub.docker.com/r/wamarobert/federated-catalogue-portal) | [![pulls](https://img.shields.io/docker/pulls/wamarobert/federated-catalogue-portal?logo=docker&label=pulls)](https://hub.docker.com/r/wamarobert/federated-catalogue-portal) | [![size](https://img.shields.io/docker/image-size/wamarobert/federated-catalogue-portal/latest?logo=docker&label=size)](https://hub.docker.com/r/wamarobert/federated-catalogue-portal/tags) | [![tag](https://img.shields.io/docker/v/wamarobert/federated-catalogue-portal?sort=date&label=tag)](https://hub.docker.com/r/wamarobert/federated-catalogue-portal/tags) |
+| [`wamarobert/federated-catalogue-fuseki`](https://hub.docker.com/r/wamarobert/federated-catalogue-fuseki) | [![pulls](https://img.shields.io/docker/pulls/wamarobert/federated-catalogue-fuseki?logo=docker&label=pulls)](https://hub.docker.com/r/wamarobert/federated-catalogue-fuseki) | [![size](https://img.shields.io/docker/image-size/wamarobert/federated-catalogue-fuseki/latest?logo=docker&label=size)](https://hub.docker.com/r/wamarobert/federated-catalogue-fuseki/tags) | [![tag](https://img.shields.io/docker/v/wamarobert/federated-catalogue-fuseki?sort=date&label=tag)](https://hub.docker.com/r/wamarobert/federated-catalogue-fuseki/tags) |
 
 **Sovereign Federated Catalogue** is a data-space catalogue for universities and organisations
 that keep control of their own data, in line with European data-space principles (Gaia-X, IDSA,
