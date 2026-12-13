@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Build Dash coordinates file for vendored assets
         run: ./fc-tools/scan-vendored-assets.sh --dash-coordinates > /tmp/vendored.deps
