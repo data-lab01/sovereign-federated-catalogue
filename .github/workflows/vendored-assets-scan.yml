@@ -55,7 +55,7 @@ jobs:
       # coordinates) and oss-inventory-vendored-assets-manual.csv (hand-
       # evidenced entries Dash can't resolve). Publish all three together.
       - name: Upload inventory as workflow artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vendored-assets-inventory
           path: |
