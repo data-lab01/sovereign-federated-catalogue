@@ -56,22 +56,34 @@ setting() { # key, default: local.env wins over dev.env
   echo "${v:-$2}"
 }
 
-# First run: the realm files carry no client secret, so Keycloak generates one on import.
-# Start Keycloak, read that secret with the (development) Keycloak administrator, and keep it in
-# docker/local.env, which git ignores.
-fetch_client_secret() {
-  local realm admin_user admin_pass token client_id value
-  realm="$(setting KEYCLOAK_REALM federated-catalogue-realm)"
-  admin_user="$(setting KEYCLOAK_ADMIN admin)"
-  admin_pass="$(setting KEYCLOAK_ADMIN_PASSWORD admin)"
-  say "First run: reading the client secret Keycloak generated"
-  compose up -d keycloak
+# The realm files carry no client secret, so Keycloak generates one when it imports the realm:
+# on the first run, and again after a reset that deleted its database. Start Keycloak, check that
+# the secret in docker/local.env (git-ignored) is the one Keycloak holds, and if not, read the
+# current one with the (development) Keycloak administrator and save it there.
+REALM="$(setting KEYCLOAK_REALM federated-catalogue-realm)"
+
+start_keycloak() {
+  compose up -d keycloak >/dev/null 2>&1 || compose up -d keycloak
   printf 'waiting for Keycloak realm '
   for _ in $(seq 1 100); do
-    curl -sf "http://localhost:8090/realms/$realm" >/dev/null 2>&1 && break
+    curl -sf "http://localhost:8090/realms/$REALM" >/dev/null 2>&1 && { echo ok; return; }
     printf '.'; sleep 3
   done
-  echo
+  echo; die "Keycloak did not become ready (see: docker compose logs keycloak)"
+}
+
+client_secret_valid() { # secret
+  case "$1" in ""|CHANGE_ME|\**) return 1 ;; esac      # empty or a placeholder
+  curl -s "http://localhost:8090/realms/$REALM/protocol/openid-connect/token" \
+    -d grant_type=client_credentials -d client_id=federated-catalogue \
+    --data-urlencode "client_secret=$1" | jq -e '.access_token' >/dev/null
+}
+
+fetch_client_secret() {
+  local realm="$REALM" admin_user admin_pass token client_id value
+  admin_user="$(setting KEYCLOAK_ADMIN admin)"
+  admin_pass="$(setting KEYCLOAK_ADMIN_PASSWORD admin)"
+  say "Reading the client secret Keycloak generated"
   token="$(curl -s http://localhost:8090/realms/master/protocol/openid-connect/token \
     -d grant_type=password -d client_id=admin-cli \
     --data-urlencode "username=$admin_user" --data-urlencode "password=$admin_pass" | jq -r '.access_token // empty')"
@@ -81,7 +93,15 @@ fetch_client_secret() {
   [ -n "$client_id" ] || die "client federated-catalogue not found in realm $realm"
   value="$(curl -s -H "Authorization: Bearer $token" \
     "http://localhost:8090/admin/realms/$realm/clients/$client_id/client-secret" | jq -r '.value // empty')"
-  [ -n "$value" ] || die "Keycloak returned no client secret"
+  case "$value" in
+    ""|CHANGE_ME|\**)
+      # The realm file holds a placeholder (********** or CHANGE_ME), which Keycloak imports
+      # as the literal secret. Replace it with a random one.
+      value="$(curl -s -X POST -H "Authorization: Bearer $token" \
+        "http://localhost:8090/admin/realms/$realm/clients/$client_id/client-secret" | jq -r '.value // empty')"
+      echo "generated a new random client secret in Keycloak" ;;
+  esac
+  case "$value" in ""|CHANGE_ME|\**) die "Keycloak returned no usable client secret" ;; esac
   (
     umask 077
     touch "$DOCKER_DIR/local.env"
@@ -92,9 +112,10 @@ fetch_client_secret() {
   echo "saved FC_CLIENT_SECRET to docker/local.env (git-ignored)"
 }
 
-case "$(env_value "$DOCKER_DIR/local.env" FC_CLIENT_SECRET)" in
-  ""|CHANGE_ME) fetch_client_secret ;;
-esac
+start_keycloak
+if ! client_secret_valid "$(env_value "$DOCKER_DIR/local.env" FC_CLIENT_SECRET)"; then
+  fetch_client_secret
+fi
 
 server_jar=$(ls "$REPO"/fc-service-server/target/fc-service-server-*.jar 2>/dev/null | head -1 || true)
 portal_jar=$(ls "$REPO"/fc-demo-portal/target/fc-demo-portal-*.jar 2>/dev/null | head -1 || true)

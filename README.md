@@ -29,6 +29,17 @@ security and indexing fixes, deploy-time portal branding, and a complete referen
 **Uganda Martyrs University (UMU)**: sample data, a role-based test suite and a production
 deployment model. The UMU reference implementation was built by **Robert Bakyayita**.
 
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/portal-sign-in.png" alt="Portal sign-in page, branded for Uganda Martyrs University"></td>
+    <td width="50%"><img src="docs/images/portal-users.png" alt="Portal Users page listing UMU accounts with their roles"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Sign-in page with the organisation's branding</sub></td>
+    <td align="center"><sub>Users and their roles, as seen by the participant administrator</sub></td>
+  </tr>
+</table>
+
 ---
 
 ## Contents

@@ -706,7 +706,11 @@
           "temporary": false
         }
       ],
-      "attributes": { "participantId": ["did:web:compliance.lab.gaia-x.eu"] },
+      "attributes": {
+        "participantId": [
+          "did:web:compliance.lab.gaia-x.eu"
+        ]
+      },
       "realmRoles": [
         "default-roles-federated-catalogue-realm"
       ],
@@ -933,13 +937,17 @@
       "clientAuthenticatorType": "client-secret",
       "secret": "**********",
       "redirectUris": [
-        "http://78.138.66.147:8088/*",
+        "http://localhost:8000/*",
+        "http://127.0.0.1:8000/*",
         "http://localhost:8088/*",
-        "https://fc-demo-server.gxfs.dev/*",
-        "http://fc-demo-server.gxfs.dev/*",
         "http://127.0.0.1:8088/*"
       ],
-      "webOrigins": [],
+      "webOrigins": [
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+        "http://localhost:8088",
+        "http://127.0.0.1:8088"
+      ],
       "notBefore": 0,
       "bearerOnly": false,
       "consentRequired": false,

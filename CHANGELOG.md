@@ -56,6 +56,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Docker Hub images** `wamarobert/federated-catalogue-server`, `-portal` and `-fuseki` for
   `linux/amd64` and `linux/arm64`.
 
+### Fixed (local setup)
+
+- On a fresh installation, sign-in at http://localhost:8000 failed with *Invalid parameter:
+  redirect_uri*: the development realm only allowed port 8088. It now allows ports 8000 and 8088 on
+  this machine, and no longer lets sign-in codes go to two outside hosts.
+- `start-local.sh` now checks that the saved client secret is the one Keycloak holds, refreshes it
+  after a reset, and replaces the realm's placeholder secret (`**********`) with a random one.
+
 ### Changed
 
 - The UMU portal is named **UMU Federated Catalogue**.
