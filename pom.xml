@@ -109,7 +109,7 @@
         <jackson-bom.version>2.21.5</jackson-bom.version>
         <json-schema-validator.version>2.0.1</json-schema-validator.version>
         <!-- test libs -->
-        <junit-platform.version>1.14.1</junit-platform.version>
+        <junit-platform.version>6.1.3</junit-platform.version>
         <spring-cloud-contract-wiremock.version>4.3.0</spring-cloud-contract-wiremock.version>
         <security.test-addons.version>4.5.1</security.test-addons.version>
         <embedded.postgres.version>2.2.2</embedded.postgres.version>
