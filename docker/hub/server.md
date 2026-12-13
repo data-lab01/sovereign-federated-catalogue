@@ -65,7 +65,7 @@ docker run -d --name fc-server -p 8087:8081 \
   -e SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=https://login.example.org/realms/federated-catalogue-realm \
   -e GRAPHSTORE_IMPL=fuseki \
   -e GRAPHSTORE_FUSEKI_URI=http://fuseki.example.org:3030/ds \
-  wamarobert/federated-catalogue-server:42ce7d4
+  wamarobert/federated-catalogue-server:d1bc9ac
 ```
 
 Check it: `curl http://localhost:8087/actuator/health` returns `{"status":"UP"}`. The API reference is
@@ -101,7 +101,7 @@ Spring Boot settings, given as environment variables:
 
 | Tag | Meaning |
 |---|---|
-| `42ce7d4` (short commit) | Immutable build of that commit on GitHub. **Use this in production.** |
+| `d1bc9ac` (short commit) | Immutable build of that commit on GitHub. **Use this in production.** |
 | `latest` | Most recent build. For trials only. |
 
 Each image carries OCI labels (`org.opencontainers.image.source`, `.revision`) linking it to its

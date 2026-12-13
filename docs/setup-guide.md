@@ -200,7 +200,7 @@ See [adapting to another organisation](adapting-to-another-organisation.md). The
 Choose one option:
 
 - **Use the published images.** `wamarobert/federated-catalogue-server`, `-portal` and `-fuseki` on
-  Docker Hub, pinned to a commit tag such as `42ce7d4`. Never deploy `latest`.
+  Docker Hub, pinned to a commit tag such as `d1bc9ac`. Never deploy `latest`.
 - **Build your own (recommended for production).** Copy or build them into your own registry, then
   scan them, as described in [DEPLOYMENT.md §5](../examples/umu/deployment/DEPLOYMENT.md#5-build-the-images).
 

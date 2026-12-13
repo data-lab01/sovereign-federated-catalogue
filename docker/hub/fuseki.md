@@ -34,7 +34,7 @@ docker volume create fc-graph
 docker run -d --name fuseki -p 3030:3030 \
   -v fc-graph:/fuseki/databases \
   -e JAVA_OPTIONS="-Xmx1g" \
-  wamarobert/federated-catalogue-fuseki:42ce7d4 \
+  wamarobert/federated-catalogue-fuseki:d1bc9ac \
   --tdb2 --loc=/fuseki/databases/ds --update /ds
 ```
 
@@ -67,7 +67,7 @@ Check it: `curl -s http://localhost:3030/ds` answers. Point the API server at it
 
 | Tag | Meaning |
 |---|---|
-| `42ce7d4` (short commit) | Immutable build. **Use this in production.** |
+| `d1bc9ac` (short commit) | Immutable build. **Use this in production.** |
 | `latest` | Most recent build. For trials only. |
 
 ## License

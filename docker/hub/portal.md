@@ -42,7 +42,7 @@ docker run -d --name fc-portal -p 8000:8088 \
   -e PORTAL_BRANDING_NAME="Example Federated Catalogue" \
   -e PORTAL_BRANDING_ORGANISATION="Example University" \
   -e PORTAL_BRANDING_PRIMARY_COLOUR="#1F3A5F" \
-  wamarobert/federated-catalogue-portal:42ce7d4
+  wamarobert/federated-catalogue-portal:d1bc9ac
 ```
 
 Open http://localhost:8000. Add `http://localhost:8000/*` to the *Valid redirect URIs* of client
@@ -86,7 +86,7 @@ portal at startup with a clear message. The active branding can be read at `/bra
 
 | Tag | Meaning |
 |---|---|
-| `42ce7d4` (short commit) | Immutable build of that commit. **Use this in production.** |
+| `d1bc9ac` (short commit) | Immutable build of that commit. **Use this in production.** |
 | `latest` | Most recent build. For trials only. |
 
 ## Security
